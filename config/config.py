@@ -13,7 +13,9 @@ class Config:
     SUPABASE_KEY = os.getenv("SUPABASE_KEY")
     SERPER_API_KEY = os.getenv("SERPER_API_KEY")
     REDIS_URL = os.getenv("REDIS_URL")
-    MODEL = os.getenv("MODEL_NAME", "gemini-2.5-flash")
+    UPSTASH_REDIS_REST_URL = os.getenv("UPSTASH_REDIS_REST_URL")
+    UPSTASH_REDIS_REST_TOKEN = os.getenv("UPSTASH_REDIS_REST_TOKEN")
+    MODEL = os.getenv("MODEL_NAME", "gemini-3.1-flash-lite-preview")
     USER_EMAIL = os.getenv("USER_EMAIL")
 
     # System prompt
