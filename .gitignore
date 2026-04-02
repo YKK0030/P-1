@@ -2,6 +2,7 @@
 .env
 __pycache__/
 *.pyc
+logs/
 
 credentials.json
 token.pickle

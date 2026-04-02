@@ -1,0 +1,24 @@
+{
+  "name": "clockify-codex",
+  "version": "0.1.0",
+  "description": "Log Clockify time entries from Codex CLI using natural language.",
+  "author": {
+    "name": "Local"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Clockify",
+    "shortDescription": "Log time entries from Codex",
+    "longDescription": "Create billable and break entries in Clockify from Codex by sending a single message like '9:30-11 worked on X' or 'break 1-1:15 today'.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": [
+      "Log 9:30-11 worked on Nova agent prompts.",
+      "Log break 1-1:15 today.",
+      "Log 10-12 on 2026-04-02 fixed Clockify parsing."
+    ],
+    "brandColor": "#0f766e"
+  }
+}
+

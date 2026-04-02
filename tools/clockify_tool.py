@@ -62,12 +62,13 @@ def _get_timezone(timezone_name: str | None) -> ZoneInfo:
         return ZoneInfo("Asia/Kolkata")
 
 
-def _clockify_config() -> tuple[str | None, str | None, str | None, str | None]:
+def _clockify_config() -> tuple[str | None, str | None, str | None, str | None, str | None]:
     api_key = os.getenv("CLOCKIFY_API_KEY")
     workspace_id = os.getenv("CLOCKIFY_WORKSPACE_ID")
     default_project_id = os.getenv("CLOCKIFY_DEFAULT_PROJECT_ID")
     break_project_id = os.getenv("CLOCKIFY_BREAK_PROJECT_ID")
-    return api_key, workspace_id, default_project_id, break_project_id
+    learning_project_id = os.getenv("CLOCKIFY_LEARNING_PROJECT_ID")
+    return api_key, workspace_id, default_project_id, break_project_id, learning_project_id
 
 
 def _headers(api_key: str) -> dict[str, str]:
@@ -205,7 +206,7 @@ def list_clockify_projects(search: str = "") -> dict:
     Args:
         search: Optional project name filter.
     """
-    api_key, workspace_id, _, _ = _clockify_config()
+    api_key, workspace_id, _, _, _ = _clockify_config()
     if not api_key or not workspace_id:
         return {
             "status": "error",
@@ -296,7 +297,7 @@ def _post_time_entry(
     end_dt: datetime,
     billable: bool,
 ) -> dict:
-    api_key, workspace_id, _, _ = _clockify_config()
+    api_key, workspace_id, _, _, _ = _clockify_config()
     if not api_key or not workspace_id:
         logger.error("Clockify config missing api key or workspace id")
         return {
@@ -388,7 +389,7 @@ def create_billable_time_entry(
         logger.warning("Billable Clockify entry rejected: missing start or end time")
         return {"status": "error", "message": "Both start_time and end_time are required."}
 
-    _, _, default_project_id, _ = _clockify_config()
+    _, _, default_project_id, _, _ = _clockify_config()
     resolved_project_id = project_id.strip() or default_project_id or ""
     logger.info(
         "🧰 Billable Clockify entry started | description=%s | start=%s | end=%s | using_default_project=%s",
@@ -433,7 +434,7 @@ def create_break_time_entry(
         logger.warning("Break Clockify entry rejected: missing start or end time")
         return {"status": "error", "message": "Both start_time and end_time are required."}
 
-    _, _, _, break_project_id = _clockify_config()
+    _, _, _, break_project_id, _ = _clockify_config()
     resolved_project_id = project_id.strip() or break_project_id or ""
     logger.info(
         "🧰 Break Clockify entry started | start=%s | end=%s | using_default_break_project=%s",
