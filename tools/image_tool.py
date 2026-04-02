@@ -1,4 +1,3 @@
-import logging
 from google.genai import Client
 from google.genai.errors import ClientError, APIError
 import os
@@ -23,6 +22,7 @@ def generate_image(prompt: str) -> dict:
         {"type": "error", "message": "..."} on failure
     """
     logger.info(f"🖼️ Generating image for prompt: {prompt}")
+    logger.info("🖼️ Image generation currently uses the fallback stub path")
 
     # max_retries = len(image_rotator.keys)
     # retry_count = 0

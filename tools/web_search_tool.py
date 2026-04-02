@@ -1,11 +1,11 @@
-import logging
 import os
 from dotenv import load_dotenv
 import requests
+from config.logger import get_logger
 
 load_dotenv()
 
-logger = logging.getLogger("nova.websearch")
+logger = get_logger()
 
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 SERPER_API_KEY = os.getenv("SERPER_API_KEY")
@@ -28,10 +28,12 @@ def search_web(query: str, max_results: int = 5) -> dict:
     try:
         # Try Tavily API first (recommended for AI/LLM apps)
         if TAVILY_API_KEY:
+            logger.info("🔍 Web search provider selected: Tavily")
             return _search_tavily(query, max_results)
         
         # Fallback to Serper
         elif SERPER_API_KEY:
+            logger.info("🔍 Web search provider selected: Serper")
             return _search_serper(query, max_results)
         
         else:
@@ -68,6 +70,7 @@ def _search_tavily(query: str, max_results: int) -> dict:
             "url": result.get("url", ""),
             "snippet": result.get("content", ""),
         })
+    logger.info("🔍 Tavily returned %s results", len(results))
     
     return {
         "status": "success",
@@ -104,6 +107,7 @@ def _search_serper(query: str, max_results: int) -> dict:
             "url": item.get("link", ""),
             "snippet": item.get("snippet", ""),
         })
+    logger.info("🔍 Serper returned %s results", len(results))
     
     return {
         "status": "success",

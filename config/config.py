@@ -15,7 +15,7 @@ class Config:
     REDIS_URL = os.getenv("REDIS_URL")
     UPSTASH_REDIS_REST_URL = os.getenv("UPSTASH_REDIS_REST_URL")
     UPSTASH_REDIS_REST_TOKEN = os.getenv("UPSTASH_REDIS_REST_TOKEN")
-    MODEL = os.getenv("MODEL_NAME", "gemini-3.1-flash-lite-preview")
+    MODEL = os.getenv("MODEL_NAME", "gemini-2.5-flash-lite")
     USER_EMAIL = os.getenv("USER_EMAIL")
 
     # System prompt
@@ -108,6 +108,20 @@ Help the user grow, build projects, and stay mentally clear while keeping conver
             logger.info(f"✅ Found {len(keys)} Image API key(s)")
         
         return keys
+
+    @classmethod
+    def get_model_name(cls) -> str:
+        """
+        Return a supported Gemini model name, mapping older aliases when needed.
+        """
+        configured_model = (cls.MODEL or "").strip()
+        legacy_aliases = {
+            "gemini-3.1-flash-lite-preview": "gemini-2.5-flash-lite",
+            "gemini-3.1-flash-preview": "gemini-2.5-flash",
+        }
+        if not configured_model:
+            return "gemini-2.5-flash-lite"
+        return legacy_aliases.get(configured_model, configured_model)
 
 
 class APIKeyRotator:

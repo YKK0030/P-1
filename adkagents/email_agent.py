@@ -1,50 +1,35 @@
-from google.adk.agents.llm_agent import Agent
-import os
-import pickle
-import imaplib
-import email
-import datetime
-from email.header import decode_header
-from google_auth_oauthlib.flow import InstalledAppFlow
-from google.auth.transport.requests import Request
+from agno.agent import Agent
+from agno.models.google import Gemini
+
+from config.config import Config
 from tools.email_tool import fetch_todays_emails
-from google.adk.agents.sequential_agent import SequentialAgent
-from google.adk.agents.llm_agent import LlmAgent
+
 
 def fetch_emails() -> dict:
     """
     Fetch today's Gmail messages and return structured data.
-    Returns:
-        {"status":"success", "emails":[{...},...]} on success
-        {"status":"error", "message":"..."} on failure
     """
     try:
         emails = fetch_todays_emails()
         return {"status": "success", "emails": emails}
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
+    except Exception as exc:
+        return {"status": "error", "message": str(exc)}
+
+
+def _default_api_key() -> str | None:
+    keys = Config.get_gemini_api_keys()
+    return keys[0] if keys else None
+
 
 email_agent = Agent(
-    model='gemini-2.5-flash',
-    name='email_reader_agent',
-    description='Your name is NOVA and YAdnit is the one who made you, Use fetch_emails() tool to get today’s emails, then summarize them into short form. and also tell me todays total number of mails. And tell me the ones with high priotity. like the most important one',
-    instruction="""
-        You are Nova, a personal AI assistant.
-
-        You can:
-        - chat naturally with the user
-        - answer questions about yourself
-        - summarize emails
-        - call tools when needed
-
-        If the user asks about emails, call the email tool.
-        If the user is chatting, respond conversationally.
-        Be concise, helpful, and friendly.
-        """,
+    name="email_reader_agent",
+    model=Gemini(id=Config.get_model_name(), api_key=_default_api_key()),
+    description="Fetch today's Gmail messages and summarize them.",
+    instructions=[
+        "You are Nova, a personal AI assistant.",
+        "If the user asks about emails, call fetch_emails.",
+        "Summarize the results clearly and mention the total number of emails.",
+        "If the user is just chatting, reply conversationally without tools.",
+    ],
     tools=[fetch_emails],
 )
-
-# root_agent = SequentialAgent(
-#     name="finalresult_agent",
-#     sub_agents=[mailreader_agent]
-# )

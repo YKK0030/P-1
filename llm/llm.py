@@ -40,7 +40,7 @@ Assistant:
             logger.info(f"🤖 Calling Gemini (key #{gemini_rotator.current_index + 1}/{gemini_rotator.get_status()['total_keys']})...")
 
             response = client.models.generate_content(
-                model=Config.MODEL,
+                model=Config.get_model_name(),
                 contents=prompt
             )
 

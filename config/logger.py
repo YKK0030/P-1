@@ -24,6 +24,7 @@ def get_logger():
         return logger
 
     logger.setLevel(logging.INFO)
+    logger.propagate = False
 
     handler = logging.StreamHandler()
 
